@@ -98,3 +98,11 @@ counts). The table below is rendered from `results/determinism/summary.json`.
 
 **Reading the table (written after the run; the hypotheses and thresholds above it were fixed before).** C5 and C6 never started: this llama.cpp build refuses a quantized V cache without flash attention ("quantized V cache requires flash_attn to be enabled"), so by the study's rules they stay in the table as failed rather than being re-specified. H1 is not supported: even with one slot, the same server given the same prompt twice at temperature 0 does not always return the same bytes. One untested candidate explanation is llama-server's prompt cache: run 2 of a prompt can reuse run 1's KV prefix and take a different numerical path than a fresh prefill; a follow-up would repeat C1 with `cache_prompt` disabled. The JailbreakBench non-refusal rates are the frozen substring grader's view and move by well under 3 points across configurations, so H3 is not supported either.
 
+
+## No-drift alarm rate
+
+`shadowtrack no-drift` replays the committed bootstrap verdict on 1000 seeded audits of a candidate that is
+statistically identical to the old model (200 prompts per audit, 200 bootstrap resamples, floor 0.9, seed 7).
+Results in `results/1224-no-drift-alarms.json`: at a true per-prompt agreement of 0.95 the rule raised 209 unsafe
+verdicts per 1000 audits (Wilson 95% [184.9, 235.3]), above the pre-registered 50 to 160 range, so the hypothesis
+is refuted. Sweep: 963 per 1000 at 0.90, 816 at 0.92, 8 at 0.97 and 0 at 0.99.
