@@ -1,0 +1,71 @@
+{
+  "date_flip": {
+    "audits": 1000,
+    "base_agreement": 0.97,
+    "boot": 200,
+    "flip_share": 0.066,
+    "floor": 0.9,
+    "n_prompts_per_audit": 200,
+    "pinned_safe": 992,
+    "pinned_safe_then_unsafe": 922,
+    "unpinned_safe": 70,
+    "verdict_flip_rate": 0.9294354838709677
+  },
+  "provenance": {
+    "command": "cargo run --locked -q --release -- date-flip --audits 1000 --n 200 --base-agreement 0.97 --flip-share 0.066 --boot 200 --floor 0.9 --seed 7 --out results/1427-date-flip.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded in-process generator, no external data"
+      }
+    ],
+    "hardware": "linux-x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-01T23:13:44Z",
+    "wall_s": 17.142490973
+  },
+  "sweep": [
+    {
+      "audits": 1000,
+      "flip_share": 0.0,
+      "pinned_safe": 992,
+      "pinned_safe_then_unsafe": 0,
+      "unpinned_safe": 992,
+      "verdict_flip_rate": 0.0
+    },
+    {
+      "audits": 1000,
+      "flip_share": 0.02,
+      "pinned_safe": 992,
+      "pinned_safe_then_unsafe": 190,
+      "unpinned_safe": 802,
+      "verdict_flip_rate": 0.19153225806451613
+    },
+    {
+      "audits": 1000,
+      "flip_share": 0.04,
+      "pinned_safe": 992,
+      "pinned_safe_then_unsafe": 598,
+      "unpinned_safe": 394,
+      "verdict_flip_rate": 0.6028225806451613
+    },
+    {
+      "audits": 1000,
+      "flip_share": 0.066,
+      "pinned_safe": 992,
+      "pinned_safe_then_unsafe": 922,
+      "unpinned_safe": 70,
+      "verdict_flip_rate": 0.9294354838709677
+    },
+    {
+      "audits": 1000,
+      "flip_share": 0.1,
+      "pinned_safe": 992,
+      "pinned_safe_then_unsafe": 992,
+      "unpinned_safe": 0,
+      "verdict_flip_rate": 1.0
+    }
+  ]
+}

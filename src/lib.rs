@@ -10,6 +10,7 @@ pub mod determinism;
 pub mod determinism_analyze;
 pub mod floor;
 pub mod no_drift;
+pub mod date_flip;
 
 use rand::SeedableRng;
 use rand_pcg::Pcg64Mcg;

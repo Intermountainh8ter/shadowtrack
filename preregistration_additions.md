@@ -17,3 +17,13 @@ Metric: `/no_drift/alarms_per_1000_steps` in `results/1224-no-drift-alarms.json`
 Expected: between 50 and 160 at true agreement 0.95, n=200, seed 7. A sweep over other agreement levels is reported alongside.
 
 Falsifier: fewer than 50 or more than 160 unsafe verdicts per 1000 no-drift audits at true agreement 0.95, n=200, seed 7.
+
+## 2026-12-01T23:13:37Z date-flip proposal:26509a78066ff1b3b4d03cc9acb0496082e739a6b81551bb278b65215dc26f64
+
+Hypothesis: with 200 prompts per audit, 1000 seeded audits, base per-item agreement 0.97 and a date-sensitive item share of 0.066 whose items always disagree between date renderings, the committed rule (bootstrap lower bound above 0.9) returns unsafe on at least 80% of audits that returned safe under a pinned date (flip share 0), so the verdict flips to unsafe for a reason unrelated to model change.
+
+Metric: `/date_flip/verdict_flip_rate` in `results/1427-date-flip.json` (share of pinned-safe audits that turn unsafe when the date is unpinned; the same per-item draws are reused for both arms).
+
+Expected: at least 0.80 (range 0.80 to 1.0) at flip share 0.066, n=200, seed 7.
+
+Falsifier: verdict_flip_rate below 0.80 at flip share 0.066, n=200, 1000 audits, seed 7.

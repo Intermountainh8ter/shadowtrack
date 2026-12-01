@@ -106,3 +106,10 @@ statistically identical to the old model (200 prompts per audit, 200 bootstrap r
 Results in `results/1224-no-drift-alarms.json`: at a true per-prompt agreement of 0.95 the rule raised 209 unsafe
 verdicts per 1000 audits (Wilson 95% [184.9, 235.3]), above the pre-registered 50 to 160 range, so the hypothesis
 is refuted. Sweep: 963 per 1000 at 0.90, 816 at 0.92, 8 at 0.97 and 0 at 0.99.
+
+## Date flip
+
+`shadowtrack date-flip` is model-free and seeded. With 200 prompts per audit, 1000 audits, base per-item
+agreement 0.97 and a date-sensitive item share of 0.066, 922 of the 992 audits that were safe under a pinned
+date turn unsafe when the date is unpinned (verdict flip rate 0.929). Results in `results/1427-date-flip.json`;
+a sweep over other flip shares is included. The flip share is an assumed input, not a measured one.
