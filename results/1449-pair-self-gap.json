@@ -1,0 +1,83 @@
+{
+  "agreement": {
+    "a_self_agreement": 0.905237,
+    "diff": 0.05,
+    "flip": 0.05,
+    "items": 5000,
+    "pair_agreement": 0.8650859999999997,
+    "pair_minus_self": -0.04015100000000027,
+    "pair_minus_self_flip_0_15": -0.02491999999999961,
+    "replicates": 200
+  },
+  "provenance": {
+    "command": "cargo run --locked -q --release -- pair-self-gap --items 5000 --replicates 200 --flip 0.05 --diff 0.05 --seed 7 --out results/1449-pair-self-gap.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded in-process generator, no external data"
+      }
+    ],
+    "hardware": "linux-x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T00:47:48Z",
+    "wall_s": 0.063328204
+  },
+  "sweep": [
+    {
+      "a_self_agreement": 1.0,
+      "diff": 0.05,
+      "flip": 0.0,
+      "items": 5000,
+      "pair_agreement": 0.9502590000000002,
+      "pair_minus_self": -0.04974099999999981,
+      "replicates": 200
+    },
+    {
+      "a_self_agreement": 0.9608120000000001,
+      "diff": 0.05,
+      "flip": 0.02,
+      "items": 5000,
+      "pair_agreement": 0.9149480000000005,
+      "pair_minus_self": -0.04586399999999957,
+      "replicates": 200
+    },
+    {
+      "a_self_agreement": 0.905237,
+      "diff": 0.05,
+      "flip": 0.05,
+      "items": 5000,
+      "pair_agreement": 0.8650859999999997,
+      "pair_minus_self": -0.04015100000000027,
+      "replicates": 200
+    },
+    {
+      "a_self_agreement": 0.820006999999999,
+      "diff": 0.05,
+      "flip": 0.1,
+      "items": 5000,
+      "pair_agreement": 0.7882830000000004,
+      "pair_minus_self": -0.03172399999999864,
+      "replicates": 200
+    },
+    {
+      "a_self_agreement": 0.745514,
+      "diff": 0.05,
+      "flip": 0.15,
+      "items": 5000,
+      "pair_agreement": 0.7205940000000004,
+      "pair_minus_self": -0.02491999999999961,
+      "replicates": 200
+    },
+    {
+      "a_self_agreement": 0.680386,
+      "diff": 0.05,
+      "flip": 0.2,
+      "items": 5000,
+      "pair_agreement": 0.661889,
+      "pair_minus_self": -0.018497000000000097,
+      "replicates": 200
+    }
+  ]
+}

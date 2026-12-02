@@ -37,3 +37,13 @@ Metric: `/confound/flag_rate_given_unsafe` in `results/1440-self-confound.json`.
 Expected: between 0.5 and 0.95 at self-agreement 0.85, n=200, seed 7. A sweep over other self-agreement levels is reported alongside.
 
 Falsifier: flag_rate_given_unsafe below 0.5 or above 0.95, or unsafe share of audits below 0.95, at self-agreement 0.85, n=200, 1000 audits, seed 7.
+
+## 2026-12-02T00:47:40Z pair-self-gap proposal:801677c61a64890145a142d7f5eb62f740999b68b87d20ed1421733db3cc374d
+
+Hypothesis: with binary per-item outcomes, per-run flip probability 0.05 on both endpoints, 5000 items, and a true mode difference on 0.05 of items, the mean of (pair agreement minus A self-agreement) over 200 seeded replicates is negative and lies in [-0.05, -0.03], and at flip probability 0.15 its magnitude falls under 0.03, so a fixed 0.9 floor reads repeat noise as upgrade difference.
+
+Metric: `/agreement/pair_minus_self` in `results/1449-pair-self-gap.json`.
+
+Expected: negative, between -0.05 and -0.03, at flip 0.05, difference fraction 0.05, 5000 items, 200 replicates, seed 7.
+
+Falsifier: mean pair_minus_self at those settings outside [-0.05, -0.03], or the magnitude at flip 0.15 not below 0.03.

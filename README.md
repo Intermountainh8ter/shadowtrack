@@ -121,3 +121,11 @@ for both endpoints, 200 prompts per audit, 200 paired re-runs per baseline, 500 
 1000 audits returned unsafe (unsafe share 1.0) and the section 5 confound flag fired on 716 of them (flag rate given
 unsafe 0.716); the other 284 unsafe verdicts carried no flag. Results in `results/1440-self-confound.json`; a sweep over
 other self-agreement levels is included. The self-agreement level is an assumed input, not a measured one.
+
+## Pair-minus-self gap
+
+`shadowtrack pair-self-gap` simulates two endpoints with a true per-item difference on 0.05 of items and a
+per-run flip probability of 0.05 (5000 items, 200 replicates, seed 7). Results in
+`results/1449-pair-self-gap.json`: pair agreement 0.865, A self-agreement 0.905, so pair minus self is
+-0.0402; at flip probability 0.15 the gap is -0.0249. Repeat noise alone lowers both numbers, and a fixed
+0.9 floor reads it as upgrade difference.
