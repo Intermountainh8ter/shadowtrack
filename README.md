@@ -113,3 +113,11 @@ is refuted. Sweep: 963 per 1000 at 0.90, 816 at 0.92, 8 at 0.97 and 0 at 0.99.
 agreement 0.97 and a date-sensitive item share of 0.066, 922 of the 992 audits that were safe under a pinned
 date turn unsafe when the date is unpinned (verdict flip rate 0.929). Results in `results/1427-date-flip.json`;
 a sweep over other flip shares is included. The flip share is an assumed input, not a measured one.
+
+## Self-confound
+
+`shadowtrack self-confound` is model-free and seeded. With an identical candidate, true per-prompt self-agreement 0.85
+for both endpoints, 200 prompts per audit, 200 paired re-runs per baseline, 500 bootstrap resamples and 1000 audits,
+1000 audits returned unsafe (unsafe share 1.0) and the section 5 confound flag fired on 716 of them (flag rate given
+unsafe 0.716); the other 284 unsafe verdicts carried no flag. Results in `results/1440-self-confound.json`; a sweep over
+other self-agreement levels is included. The self-agreement level is an assumed input, not a measured one.

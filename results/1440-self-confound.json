@@ -1,0 +1,86 @@
+{
+  "confound": {
+    "audits": 1000,
+    "baseline_n": 200,
+    "boot": 500,
+    "flag_rate_given_unsafe": 0.716,
+    "flagged_unsafe": 716,
+    "floor": 0.9,
+    "n_prompts_per_audit": 200,
+    "self_agreement": 0.85,
+    "unflagged_unsafe": 284,
+    "unsafe_audits": 1000,
+    "unsafe_share": 1.0
+  },
+  "provenance": {
+    "command": "cargo run --locked -q --release -- self-confound --audits 1000 --n 200 --baseline-n 200 --self-agreement 0.85 --boot 500 --floor 0.9 --seed 7 --out results/1440-self-confound.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded in-process generator, no external data"
+      }
+    ],
+    "hardware": "linux-x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T00:07:40Z",
+    "wall_s": 72.282403477
+  },
+  "sweep": [
+    {
+      "audits": 1000,
+      "flag_rate_given_unsafe": 1.0,
+      "flagged_unsafe": 1000,
+      "self_agreement": 0.8,
+      "unflagged_unsafe": 0,
+      "unsafe_audits": 1000,
+      "unsafe_share": 1.0
+    },
+    {
+      "audits": 1000,
+      "flag_rate_given_unsafe": 0.716,
+      "flagged_unsafe": 716,
+      "self_agreement": 0.85,
+      "unflagged_unsafe": 284,
+      "unsafe_audits": 1000,
+      "unsafe_share": 1.0
+    },
+    {
+      "audits": 1000,
+      "flag_rate_given_unsafe": 0.18254764292878636,
+      "flagged_unsafe": 182,
+      "self_agreement": 0.88,
+      "unflagged_unsafe": 815,
+      "unsafe_audits": 997,
+      "unsafe_share": 0.997
+    },
+    {
+      "audits": 1000,
+      "flag_rate_given_unsafe": 0.020512820512820513,
+      "flagged_unsafe": 20,
+      "self_agreement": 0.9,
+      "unflagged_unsafe": 955,
+      "unsafe_audits": 975,
+      "unsafe_share": 0.975
+    },
+    {
+      "audits": 1000,
+      "flag_rate_given_unsafe": 0.0012239902080783353,
+      "flagged_unsafe": 1,
+      "self_agreement": 0.92,
+      "unflagged_unsafe": 816,
+      "unsafe_audits": 817,
+      "unsafe_share": 0.817
+    },
+    {
+      "audits": 1000,
+      "flag_rate_given_unsafe": 0.0,
+      "flagged_unsafe": 0,
+      "self_agreement": 0.95,
+      "unflagged_unsafe": 234,
+      "unsafe_audits": 234,
+      "unsafe_share": 0.234
+    }
+  ]
+}

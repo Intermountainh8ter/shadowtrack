@@ -27,3 +27,13 @@ Metric: `/date_flip/verdict_flip_rate` in `results/1427-date-flip.json` (share o
 Expected: at least 0.80 (range 0.80 to 1.0) at flip share 0.066, n=200, seed 7.
 
 Falsifier: verdict_flip_rate below 0.80 at flip share 0.066, n=200, 1000 audits, seed 7.
+
+## 2026-12-02T00:07:30Z self-confound proposal:b54e6f0944206dcc6eaeda95adf8bd7b7c06cc247edd1c5f67fcdd4d826ceec3
+
+Hypothesis: with an identical candidate, true per-prompt self-agreement 0.85 for both endpoints (so pair agreement equals self-agreement), 200 prompts per audit, 200 paired re-runs per baseline and 1000 seeded audits, the committed rule returns unsafe on at least 0.95 of audits, and the self-agreement confound flag (self CI upper bound below the 0.9 floor) fires on at least 0.5 of those unsafe audits, so the remainder are unsafe verdicts blamed on the upgrade with no flag.
+
+Metric: `/confound/flag_rate_given_unsafe` in `results/1440-self-confound.json`.
+
+Expected: between 0.5 and 0.95 at self-agreement 0.85, n=200, seed 7. A sweep over other self-agreement levels is reported alongside.
+
+Falsifier: flag_rate_given_unsafe below 0.5 or above 0.95, or unsafe share of audits below 0.95, at self-agreement 0.85, n=200, 1000 audits, seed 7.
