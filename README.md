@@ -129,3 +129,8 @@ per-run flip probability of 0.05 (5000 items, 200 replicates, seed 7). Results i
 `results/1449-pair-self-gap.json`: pair agreement 0.865, A self-agreement 0.905, so pair minus self is
 -0.0402; at flip probability 0.15 the gap is -0.0249. Repeat noise alone lowers both numbers, and a fixed
 0.9 floor reads it as upgrade difference.
+
+## Fallback budget
+
+`shadowtrack fallback-budget` routes the top-scored 10% of 5000 seeded items back to the old model, with a 5% negative-flip rate and a binormal routing signal of tunable AUROC (200 replicates, seed 7).
+Results in `results/2011-fallback-budget.json`: a signal with AUROC 0.9 repairs a share of 0.638 of negative flips (95% interval [0.581, 0.684]); random routing repairs 0.099 (interval [0.064, 0.132]). The repaired share rises monotonically across the AUROC sweep.

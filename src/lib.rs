@@ -13,6 +13,7 @@ pub mod no_drift;
 pub mod date_flip;
 pub mod self_confound;
 pub mod pair_self_gap;
+pub mod fallback_budget;
 
 use rand::SeedableRng;
 use rand_pcg::Pcg64Mcg;

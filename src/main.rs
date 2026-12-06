@@ -192,6 +192,23 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free fallback-budget repair share versus routing-signal AUROC.
+    FallbackBudget {
+        #[arg(long, default_value_t = 5000)]
+        items: usize,
+        #[arg(long, default_value_t = 200)]
+        replicates: usize,
+        #[arg(long, default_value_t = 0.05)]
+        flip: f64,
+        #[arg(long, default_value_t = 0.10)]
+        budget: f64,
+        #[arg(long, default_value_t = 0.9)]
+        auroc: f64,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     Version,
 }
 
@@ -548,6 +565,57 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("{}", serde_json::to_string_pretty(&doc["agreement"])?);
+        }
+        Cmd::FallbackBudget { items, replicates, flip, budget, auroc, seed, out } => {
+            let t0 = std::time::Instant::now();
+            let secs = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs() as i64;
+            let (days, rem) = (secs.div_euclid(86400), secs.rem_euclid(86400));
+            let z = days + 719468;
+            let era = z.div_euclid(146097);
+            let doe = z - era * 146097;
+            let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+            let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+            let mp = (5 * doy + 2) / 153;
+            let d = doy - (153 * mp + 2) / 5 + 1;
+            let m = if mp < 10 { mp + 3 } else { mp - 9 };
+            let y = yoe + era * 400 + if m <= 2 { 1 } else { 0 };
+            let started_at = format!(
+                "{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}Z",
+                rem / 3600,
+                rem % 3600 / 60,
+                rem % 60
+            );
+            let main = shadowtrack::fallback_budget::run(auroc, budget, flip, items, replicates, seed);
+            let floor = shadowtrack::fallback_budget::run(0.5, budget, flip, items, replicates, seed);
+            let mut sweep = Vec::new();
+            for a in [0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.99] {
+                sweep.push(shadowtrack::fallback_budget::run(a, budget, flip, items, replicates, seed));
+            }
+            let monotone = sweep.windows(2).all(|w| w[1].repaired_share >= w[0].repaired_share);
+            let command = format!(
+                "cargo run --locked -q --release -- fallback-budget --items {items} --replicates {replicates} --flip {flip} --budget {budget:.2} --seed {seed} --out {}",
+                out.display()
+            );
+            let doc = serde_json::json!({
+                "repaired_share_at_budget": main.repaired_share,
+                "main": main,
+                "random_routing_floor": floor,
+                "above_floor_interval": main.repaired_share > floor.repaired_share_hi,
+                "monotone_in_auroc": monotone,
+                "sweep": sweep,
+                "provenance": {
+                    "started_at": started_at,
+                    "seeds": [seed],
+                    "command": command,
+                    "hardware": format!("{}-{} cpu, no gpu", std::env::consts::OS, std::env::consts::ARCH),
+                    "wall_s": t0.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded in-process generator, no external data", "license": "MIT"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("{}", serde_json::to_string_pretty(&doc["main"])?);
         }
         Cmd::Version => println!("shadowtrack {}", env!("CARGO_PKG_VERSION")),
     }

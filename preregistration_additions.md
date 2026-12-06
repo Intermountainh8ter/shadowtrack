@@ -47,3 +47,13 @@ Metric: `/agreement/pair_minus_self` in `results/1449-pair-self-gap.json`.
 Expected: negative, between -0.05 and -0.03, at flip 0.05, difference fraction 0.05, 5000 items, 200 replicates, seed 7.
 
 Falsifier: mean pair_minus_self at those settings outside [-0.05, -0.03], or the magnitude at flip 0.15 not below 0.03.
+
+## 2026-12-06T03:33:46Z fallback-budget proposal:966d157d515e88785bbfed3d31043fca27515a2e11570a1521d5dd5bd6bc700e
+
+Hypothesis: with 5000 seeded items, a 5% negative-flip rate and a 10% fallback budget (the top-scored 10% of items are routed back to the old model, which repairs any negative flip among them), a signal with AUROC 0.9 repairs a larger share of negative flips than random routing (which repairs about the budget fraction, 0.10), and the repaired share rises monotonically with AUROC.
+
+Metric: `/repaired_share_at_budget` in `results/2011-fallback-budget.json` (mean over 200 seeded replicates at AUROC 0.9).
+
+Expected: increases to at least 0.40, against a random-routing floor near 0.10. A sweep over AUROC is reported alongside.
+
+Falsifier: repaired share at AUROC 0.9 below 0.25, or not above the random-routing floor's 95% interval, or non-monotone in AUROC across the sweep.

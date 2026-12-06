@@ -1,0 +1,112 @@
+{
+  "above_floor_interval": true,
+  "main": {
+    "auroc": 0.9,
+    "budget": 0.1,
+    "flip": 0.05,
+    "items": 5000,
+    "repaired_share": 0.6377999293186692,
+    "repaired_share_hi": 0.6842105263157895,
+    "repaired_share_lo": 0.5813953488372093,
+    "replicates": 200
+  },
+  "monotone_in_auroc": true,
+  "provenance": {
+    "command": "cargo run --locked -q --release -- fallback-budget --items 5000 --replicates 200 --flip 0.05 --budget 0.10 --seed 7 --out results/2011-fallback-budget.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded in-process generator, no external data"
+      }
+    ],
+    "hardware": "linux-x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T03:33:54Z",
+    "wall_s": 0.603983724
+  },
+  "random_routing_floor": {
+    "auroc": 0.5,
+    "budget": 0.1,
+    "flip": 0.05,
+    "items": 5000,
+    "repaired_share": 0.09912231357480682,
+    "repaired_share_hi": 0.13168724279835392,
+    "repaired_share_lo": 0.06374501992031872,
+    "replicates": 200
+  },
+  "repaired_share_at_budget": 0.6377999293186692,
+  "sweep": [
+    {
+      "auroc": 0.5,
+      "budget": 0.1,
+      "flip": 0.05,
+      "items": 5000,
+      "repaired_share": 0.09912231357480682,
+      "repaired_share_hi": 0.13168724279835392,
+      "repaired_share_lo": 0.06374501992031872,
+      "replicates": 200
+    },
+    {
+      "auroc": 0.6,
+      "budget": 0.1,
+      "flip": 0.05,
+      "items": 5000,
+      "repaired_share": 0.17194866927544455,
+      "repaired_share_hi": 0.21524663677130046,
+      "repaired_share_lo": 0.13135593220338984,
+      "replicates": 200
+    },
+    {
+      "auroc": 0.7,
+      "budget": 0.1,
+      "flip": 0.05,
+      "items": 5000,
+      "repaired_share": 0.27600145874732585,
+      "repaired_share_hi": 0.3292181069958848,
+      "repaired_share_lo": 0.22764227642276422,
+      "replicates": 200
+    },
+    {
+      "auroc": 0.8,
+      "budget": 0.1,
+      "flip": 0.05,
+      "items": 5000,
+      "repaired_share": 0.4243739724751761,
+      "repaired_share_hi": 0.4788135593220339,
+      "repaired_share_lo": 0.3723849372384937,
+      "replicates": 200
+    },
+    {
+      "auroc": 0.9,
+      "budget": 0.1,
+      "flip": 0.05,
+      "items": 5000,
+      "repaired_share": 0.6377999293186692,
+      "repaired_share_hi": 0.6842105263157895,
+      "repaired_share_lo": 0.5813953488372093,
+      "replicates": 200
+    },
+    {
+      "auroc": 0.95,
+      "budget": 0.1,
+      "flip": 0.05,
+      "items": 5000,
+      "repaired_share": 0.7892049926323154,
+      "repaired_share_hi": 0.8314176245210728,
+      "repaired_share_lo": 0.744,
+      "replicates": 200
+    },
+    {
+      "auroc": 0.99,
+      "budget": 0.1,
+      "flip": 0.05,
+      "items": 5000,
+      "repaired_share": 0.9541211759353794,
+      "repaired_share_hi": 0.9773755656108597,
+      "repaired_share_lo": 0.9274193548387096,
+      "replicates": 200
+    }
+  ]
+}
