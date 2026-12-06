@@ -134,3 +134,12 @@ per-run flip probability of 0.05 (5000 items, 200 replicates, seed 7). Results i
 
 `shadowtrack fallback-budget` routes the top-scored 10% of 5000 seeded items back to the old model, with a 5% negative-flip rate and a binormal routing signal of tunable AUROC (200 replicates, seed 7).
 Results in `results/2011-fallback-budget.json`: a signal with AUROC 0.9 repairs a share of 0.638 of negative flips (95% interval [0.581, 0.684]); random routing repairs 0.099 (interval [0.064, 0.132]). The repaired share rises monotonically across the AUROC sweep.
+
+## Repeated-look false promotion
+
+`shadowtrack false-promotion` simulates seeded shadow streams whose true per-prompt agreement is exactly the 0.9 floor
+(50 prompts per look, 20 looks, 500 replicates, 200 bootstrap iterations, seed 7) and applies the committed
+bootstrap-lower-bound rule at each look, promoting at the first pass. Results in `results/2027-false-promotion.json`:
+the share of replicates ever promoted is 0.04 at 1 look, 0.11 at 5 looks and 0.186 at 20 looks, against 0.028 for a single
+look at the final sample size (1000 prompts). Checking the same fixed threshold repeatedly inflates false promotion
+above the single-look rate. Synthetic data; it does not model any real endpoint.

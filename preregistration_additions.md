@@ -57,3 +57,13 @@ Metric: `/repaired_share_at_budget` in `results/2011-fallback-budget.json` (mean
 Expected: increases to at least 0.40, against a random-routing floor near 0.10. A sweep over AUROC is reported alongside.
 
 Falsifier: repaired share at AUROC 0.9 below 0.25, or not above the random-routing floor's 95% interval, or non-monotone in AUROC across the sweep.
+
+## 2026-12-06T04:39:13Z false-promotion proposal:ad82397b79f645505529f776a08b58b5d26cb4e830e5c856d29781f75e81feee
+
+Hypothesis: with true per-prompt agreement 0.90 (exactly at the floor, so any promotion is noise), 50 new prompts per look, 500 seeded replicates and 200 bootstrap iterations per look, applying the committed rule (bootstrap 95% lower bound above 0.9) and promoting at the first passing look, the share of replicates ever promoted over 20 cumulative looks lies in [0.05, 0.25] and is at least 2x the share promoted by a single look at the final sample size (1000 prompts), so repeated checking inflates false promotion beyond the nominal single-look rate.
+
+Metric: `/false_promotion_rate/looks_20/fixed_threshold` in `results/2027-false-promotion.json`.
+
+Expected: increases to between 0.05 and 0.25 at 20 looks, at least 2x the single-look rate at n=1000, at 50 prompts per look, 500 replicates, 200 bootstrap iterations, seed 7. Shares at 1 and 5 looks are reported alongside.
+
+Falsifier: false_promotion_rate at 20 looks below 0.05 or above 0.25, or less than 2x the single-look rate at n=1000, at true agreement 0.90, 50 prompts per look, 500 replicates, seed 7.

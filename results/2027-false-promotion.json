@@ -1,0 +1,37 @@
+{
+  "false_promotion_rate": {
+    "agreement": 0.9,
+    "boot_iters": 200,
+    "floor": 0.9,
+    "looks": 20,
+    "looks_1": {
+      "fixed_threshold": 0.04
+    },
+    "looks_20": {
+      "fixed_threshold": 0.186
+    },
+    "looks_5": {
+      "fixed_threshold": 0.11
+    },
+    "per_look": 50,
+    "replicates": 500,
+    "single_look_final_n": {
+      "fixed_threshold": 0.028
+    }
+  },
+  "provenance": {
+    "command": "cargo run --locked -q --release -- false-promotion --per-look 50 --looks 20 --replicates 500 --agreement 0.90 --floor 0.9 --boot-iters 200 --seed 7 --out results/2027-false-promotion.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded in-process generator, no external data"
+      }
+    ],
+    "hardware": "linux-x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T04:39:22Z",
+    "wall_s": 4.251705085
+  }
+}
