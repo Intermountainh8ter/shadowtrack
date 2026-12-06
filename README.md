@@ -151,3 +151,12 @@ above the single-look rate. Synthetic data; it does not model any real endpoint.
 `results/2042-cluster-coverage.json`: at 500 shadowed decisions the pair-level bootstrap covers 0.719, the Wilson
 interval 0.726 and the task-level cluster bootstrap 0.944. At 100 decisions the cluster bootstrap covers 0.821.
 Pair-level intervals understate uncertainty when decisions cluster within tasks.
+
+## Noise share of the diff (simulated)
+
+`shadowtrack noise-share` simulates items whose runs flip away from a mode output with a per-run probability,
+and reports the share of old-vs-new disagreement that the old version's own repeat-run disagreement explains.
+Results in `results/2061-noise-share.json` (5000 items, 200 replicates, flip 0.05, true mode difference 0.02, seed 7):
+mean noise share 0.842 (95% bootstrap CI [0.837, 0.847]); self-disagreement 0.097, pair disagreement 0.115.
+The sweep puts the share at 0.494 at a true difference of 0.11 and 0.522 at 0.10, so the 0.5 crossing
+sits above the 0.09 pre-registered as approximate. Synthetic: it shows the arithmetic, not any real model's flip rate.

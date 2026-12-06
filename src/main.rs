@@ -245,6 +245,22 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    NoiseShare {
+        #[arg(long, default_value_t = 5000)]
+        items: usize,
+        #[arg(long, default_value_t = 200)]
+        replicates: usize,
+        #[arg(long, default_value_t = 0.05)]
+        flip: f64,
+        #[arg(long, default_value_t = 0.02)]
+        diff: f64,
+        #[arg(long, default_value_t = 1000)]
+        boot: usize,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     Version,
 }
 
@@ -699,6 +715,52 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("{}", serde_json::to_string_pretty(&doc["coverage"])?);
+        }
+        Cmd::NoiseShare { items, replicates, flip, diff, boot, seed, out } => {
+            let t0 = std::time::Instant::now();
+            let secs = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs() as i64;
+            let (days, rem) = (secs.div_euclid(86400), secs.rem_euclid(86400));
+            let z = days + 719468;
+            let era = z.div_euclid(146097);
+            let doe = z - era * 146097;
+            let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+            let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+            let mp = (5 * doy + 2) / 153;
+            let d = doy - (153 * mp + 2) / 5 + 1;
+            let m = if mp < 10 { mp + 3 } else { mp - 9 };
+            let y = yoe + era * 400 + if m <= 2 { 1 } else { 0 };
+            let started_at = format!(
+                "{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}Z",
+                rem / 3600,
+                rem % 3600 / 60,
+                rem % 60
+            );
+            let sweep_diffs = [0.0, 0.01, 0.02, 0.05, 0.08, 0.09, 0.10, 0.11, 0.12, 0.15, 0.20];
+            let (main, sweep) = shadowtrack::noise_share::run(items, replicates, flip, diff, &sweep_diffs, boot, seed);
+            let command = format!(
+                "cargo run --locked -q --release -- noise-share --items {items} --replicates {replicates} --flip {flip} --diff {diff} --seed {seed} --out {}",
+                out.display()
+            );
+            let doc = serde_json::json!({
+                "noise_share": {
+                    "share": main.share, "ci_lo": main.ci_lo, "ci_hi": main.ci_hi,
+                    "self_disagreement": main.self_disagreement, "pair_disagreement": main.pair_disagreement,
+                    "diff": diff, "flip": flip, "items": items, "replicates": replicates, "boot": boot,
+                    "sweep": sweep,
+                },
+                "provenance": {
+                    "started_at": started_at,
+                    "seeds": [seed],
+                    "command": command,
+                    "hardware": format!("{}-{} cpu, no gpu", std::env::consts::OS, std::env::consts::ARCH),
+                    "wall_s": t0.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded in-process generator, no external data", "license": "MIT"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("{}", serde_json::to_string_pretty(&doc["noise_share"])?);
         }
         Cmd::FallbackBudget { items, replicates, flip, budget, auroc, seed, out } => {
             let t0 = std::time::Instant::now();

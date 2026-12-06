@@ -1,0 +1,119 @@
+{
+  "noise_share": {
+    "boot": 1000,
+    "ci_hi": 0.8468097718634054,
+    "ci_lo": 0.8365087086142243,
+    "diff": 0.02,
+    "flip": 0.05,
+    "items": 5000,
+    "pair_disagreement": 0.11521699999999999,
+    "replicates": 200,
+    "self_disagreement": 0.09692200000000006,
+    "share": 0.8418102771629843,
+    "sweep": [
+      {
+        "ci_hi": 1.0081910452694638,
+        "ci_lo": 0.9968602211597541,
+        "diff": 0.0,
+        "pair_disagreement": 0.09750500000000002,
+        "self_disagreement": 0.09763699999999999,
+        "share": 1.0024116840111432
+      },
+      {
+        "ci_hi": 0.9211123666743558,
+        "ci_lo": 0.9100722790983266,
+        "diff": 0.01,
+        "pair_disagreement": 0.10655599999999996,
+        "self_disagreement": 0.09744299999999993,
+        "share": 0.9152769121922699
+      },
+      {
+        "ci_hi": 0.8457035924906241,
+        "ci_lo": 0.8351495539950197,
+        "diff": 0.02,
+        "pair_disagreement": 0.11545500000000004,
+        "self_disagreement": 0.09697600000000003,
+        "share": 0.8405686584734724
+      },
+      {
+        "ci_hi": 0.6852004963467953,
+        "ci_lo": 0.6762116932965497,
+        "diff": 0.05,
+        "pair_disagreement": 0.14297500000000002,
+        "self_disagreement": 0.09724700000000004,
+        "share": 0.6805260357581401
+      },
+      {
+        "ci_hi": 0.5774578771683597,
+        "ci_lo": 0.5702877855319807,
+        "diff": 0.08,
+        "pair_disagreement": 0.16981300000000005,
+        "self_disagreement": 0.09737899999999994,
+        "share": 0.5737482435085614
+      },
+      {
+        "ci_hi": 0.550137776415619,
+        "ci_lo": 0.5435157523050486,
+        "diff": 0.09,
+        "pair_disagreement": 0.17877899999999997,
+        "self_disagreement": 0.09771199999999994,
+        "share": 0.5468389648040135
+      },
+      {
+        "ci_hi": 0.5246040387593144,
+        "ci_lo": 0.5184695183384327,
+        "diff": 0.1,
+        "pair_disagreement": 0.1871549999999999,
+        "self_disagreement": 0.09757900000000003,
+        "share": 0.5215373859642612
+      },
+      {
+        "ci_hi": 0.496946147189578,
+        "ci_lo": 0.49150477269359283,
+        "diff": 0.11,
+        "pair_disagreement": 0.19700599999999993,
+        "self_disagreement": 0.09732900000000003,
+        "share": 0.4942791531697399
+      },
+      {
+        "ci_hi": 0.4762766651424109,
+        "ci_lo": 0.47028056979267463,
+        "diff": 0.12,
+        "pair_disagreement": 0.20577300000000015,
+        "self_disagreement": 0.09737300000000004,
+        "share": 0.47341070418965414
+      },
+      {
+        "ci_hi": 0.42232343039583936,
+        "ci_lo": 0.41729844250447085,
+        "diff": 0.15,
+        "pair_disagreement": 0.23296100000000006,
+        "self_disagreement": 0.097756,
+        "share": 0.4197461757287346
+      },
+      {
+        "ci_hi": 0.3543674603434896,
+        "ci_lo": 0.3502463208971255,
+        "diff": 0.2,
+        "pair_disagreement": 0.278637,
+        "self_disagreement": 0.098108,
+        "share": 0.3522140256485522
+      }
+    ]
+  },
+  "provenance": {
+    "command": "cargo run --locked -q --release -- noise-share --items 5000 --replicates 200 --flip 0.05 --diff 0.02 --seed 7 --out results/2061-noise-share.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded in-process generator, no external data"
+      }
+    ],
+    "hardware": "linux-x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T07:26:25Z",
+    "wall_s": 0.134130222
+  }
+}

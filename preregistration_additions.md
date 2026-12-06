@@ -77,3 +77,13 @@ Metric: `/coverage/pair_bootstrap_at_n500` in `results/2042-cluster-coverage.jso
 Expected: pair-level bootstrap coverage at n500 falls to at most 0.90 (nominal 0.95); cluster bootstrap coverage at n500 is at least 0.92. Wilson and coverage at 100 and 2000 decisions are reported alongside.
 
 Falsifier: pair-level bootstrap coverage at 500 shadowed decisions above 0.90 in the planted-correlation run, or cluster bootstrap coverage below 0.92.
+
+## 2026-12-06T07:26:13Z noise-share proposal:e3fe3bef8e752531cd9f306d55722125017b0ef3bff72d92a8dcc867f7cf01b2
+
+Hypothesis: with 5000 items, per-run flip probability 0.05 and a true mode difference of 0.02, the mean noise share (old-vs-old repeat-run disagreement divided by old-vs-new disagreement) is about 0.85, so most of the observed diff is sampling noise; the share falls below 0.5 only once the true difference exceeds roughly 0.09.
+
+Metric: `/noise_share/share` in `results/2061-noise-share.json`.
+
+Expected: noise share at diff 0.02, flip 0.05 between 0.83 and 0.88 (200 replicates, seed 7). A sweep over true difference is reported alongside.
+
+Falsifier: mean noise share outside [0.83, 0.88] at items 5000, flip 0.05, diff 0.02, seed 7, or a sweep crossing 0.5 at a true difference far from 0.09.
