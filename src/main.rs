@@ -228,6 +228,23 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free coverage of pair, Wilson and cluster intervals on task-clustered shadow logs.
+    ClusterCoverage {
+        #[arg(long, default_value_t = 10)]
+        tasks_per_n: usize,
+        #[arg(long, default_value_t = 1000)]
+        replicates: usize,
+        #[arg(long, default_value_t = 0.90)]
+        agreement: f64,
+        #[arg(long, default_value_t = 0.3)]
+        icc: f64,
+        #[arg(long, default_value_t = 200)]
+        boot_iters: usize,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     Version,
 }
 
@@ -631,6 +648,57 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("{}", serde_json::to_string_pretty(&doc["false_promotion_rate"])?);
+        }
+        Cmd::ClusterCoverage { tasks_per_n, replicates, agreement, icc, boot_iters, seed, out } => {
+            let t0 = std::time::Instant::now();
+            let secs = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs() as i64;
+            let (days, rem) = (secs.div_euclid(86400), secs.rem_euclid(86400));
+            let z = days + 719468;
+            let era = z.div_euclid(146097);
+            let doe = z - era * 146097;
+            let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+            let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+            let mp = (5 * doy + 2) / 153;
+            let d = doy - (153 * mp + 2) / 5 + 1;
+            let m = if mp < 10 { mp + 3 } else { mp - 9 };
+            let y = yoe + era * 400 + if m <= 2 { 1 } else { 0 };
+            let started_at = format!(
+                "{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}Z",
+                rem / 3600,
+                rem % 3600 / 60,
+                rem % 60
+            );
+            let res = shadowtrack::cluster_coverage::run(&[100, 500, 2000], tasks_per_n, agreement, icc, replicates, boot_iters, seed);
+            let command = format!(
+                "cargo run --locked -q --release -- cluster-coverage --tasks-per-n {tasks_per_n} --replicates {replicates} --agreement {agreement:.2} --icc {icc} --boot-iters {boot_iters} --seed {seed} --out {}",
+                out.display()
+            );
+            let mut cov = serde_json::Map::new();
+            for (n, c) in &res {
+                cov.insert(format!("pair_bootstrap_at_n{n}"), c.pair_bootstrap.into());
+                cov.insert(format!("wilson_at_n{n}"), c.wilson.into());
+                cov.insert(format!("cluster_bootstrap_at_n{n}"), c.cluster_bootstrap.into());
+            }
+            cov.insert("agreement".into(), agreement.into());
+            cov.insert("icc".into(), icc.into());
+            cov.insert("decisions_per_task".into(), tasks_per_n.into());
+            cov.insert("replicates".into(), replicates.into());
+            cov.insert("boot_iters".into(), boot_iters.into());
+            let doc = serde_json::json!({
+                "coverage": cov,
+                "provenance": {
+                    "started_at": started_at,
+                    "seeds": [seed],
+                    "command": command,
+                    "hardware": format!("{}-{} cpu, no gpu", std::env::consts::OS, std::env::consts::ARCH),
+                    "wall_s": t0.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded in-process generator, no external data", "license": "MIT"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("{}", serde_json::to_string_pretty(&doc["coverage"])?);
         }
         Cmd::FallbackBudget { items, replicates, flip, budget, auroc, seed, out } => {
             let t0 = std::time::Instant::now();

@@ -15,6 +15,7 @@ pub mod self_confound;
 pub mod pair_self_gap;
 pub mod fallback_budget;
 pub mod false_promotion;
+pub mod cluster_coverage;
 
 use rand::SeedableRng;
 use rand_pcg::Pcg64Mcg;

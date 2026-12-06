@@ -143,3 +143,11 @@ bootstrap-lower-bound rule at each look, promoting at the first pass. Results in
 the share of replicates ever promoted is 0.04 at 1 look, 0.11 at 5 looks and 0.186 at 20 looks, against 0.028 for a single
 look at the final sample size (1000 prompts). Checking the same fixed threshold repeatedly inflates false promotion
 above the single-look rate. Synthetic data; it does not model any real endpoint.
+
+## Cluster coverage
+
+`shadowtrack cluster-coverage` plants tasks of 10 decisions with mean agreement 0.90 and intra-task correlation 0.3
+(1000 replicates, seed 7) and measures how often each 95% interval covers 0.90. Results in
+`results/2042-cluster-coverage.json`: at 500 shadowed decisions the pair-level bootstrap covers 0.719, the Wilson
+interval 0.726 and the task-level cluster bootstrap 0.944. At 100 decisions the cluster bootstrap covers 0.821.
+Pair-level intervals understate uncertainty when decisions cluster within tasks.

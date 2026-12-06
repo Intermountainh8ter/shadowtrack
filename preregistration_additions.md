@@ -67,3 +67,13 @@ Metric: `/false_promotion_rate/looks_20/fixed_threshold` in `results/2027-false-
 Expected: increases to between 0.05 and 0.25 at 20 looks, at least 2x the single-look rate at n=1000, at 50 prompts per look, 500 replicates, 200 bootstrap iterations, seed 7. Shares at 1 and 5 looks are reported alongside.
 
 Falsifier: false_promotion_rate at 20 looks below 0.05 or above 0.25, or less than 2x the single-look rate at n=1000, at true agreement 0.90, 50 prompts per look, 500 replicates, seed 7.
+
+## 2026-12-06T05:56:09Z cluster-coverage proposal:caffa42eadf144f86a8bf2dd01a0f7c720838bc6c4a1a39bdf19f10bc1886dd7
+
+Hypothesis: with 10 decisions per task and a planted intra-task correlation of 0.3 (Beta-binomial, mean agreement 0.90), the 95% pair-level bootstrap interval used by shadowtrack audit covers the planted agreement rate in at most 0.90 of 1000 replicates at 500 shadowed decisions, while the task-level cluster bootstrap covers at least 0.92.
+
+Metric: `/coverage/pair_bootstrap_at_n500` in `results/2042-cluster-coverage.json`.
+
+Expected: pair-level bootstrap coverage at n500 falls to at most 0.90 (nominal 0.95); cluster bootstrap coverage at n500 is at least 0.92. Wilson and coverage at 100 and 2000 decisions are reported alongside.
+
+Falsifier: pair-level bootstrap coverage at 500 shadowed decisions above 0.90 in the planted-correlation run, or cluster bootstrap coverage below 0.92.

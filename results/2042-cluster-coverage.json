@@ -1,0 +1,33 @@
+{
+  "coverage": {
+    "agreement": 0.9,
+    "boot_iters": 200,
+    "cluster_bootstrap_at_n100": 0.821,
+    "cluster_bootstrap_at_n2000": 0.937,
+    "cluster_bootstrap_at_n500": 0.944,
+    "decisions_per_task": 10,
+    "icc": 0.3,
+    "pair_bootstrap_at_n100": 0.691,
+    "pair_bootstrap_at_n2000": 0.706,
+    "pair_bootstrap_at_n500": 0.719,
+    "replicates": 1000,
+    "wilson_at_n100": 0.656,
+    "wilson_at_n2000": 0.693,
+    "wilson_at_n500": 0.726
+  },
+  "provenance": {
+    "command": "cargo run --locked -q --release -- cluster-coverage --tasks-per-n 10 --replicates 1000 --agreement 0.90 --icc 0.3 --boot-iters 200 --seed 7 --out results/2042-cluster-coverage.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded in-process generator, no external data"
+      }
+    ],
+    "hardware": "linux-x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T05:56:20Z",
+    "wall_s": 2.171054585
+  }
+}
