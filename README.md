@@ -160,3 +160,10 @@ Results in `results/2061-noise-share.json` (5000 items, 200 replicates, flip 0.0
 mean noise share 0.842 (95% bootstrap CI [0.837, 0.847]); self-disagreement 0.097, pair disagreement 0.115.
 The sweep puts the share at 0.494 at a true difference of 0.11 and 0.522 at 0.10, so the 0.5 crossing
 sits above the 0.09 pre-registered as approximate. Synthetic: it shows the arithmetic, not any real model's flip rate.
+
+## Verdict power
+
+`shadowtrack verdict-power` sweeps fixture size, self-agreement and true change on seeded synthetic pairs
+(200 replicates, 200 bootstrap iterations, floor 0.9, seed 7). Results in `results/2155-verdict-power.json`:
+at 1000 prompts, self-agreement 0.86 and no true change, the confound flag fires at a rate of 1.0 and the safe verdict at 0.0.
+At self-agreement 0.92 and no true change, the safe verdict fires at 0.595 and the unsafe-without-flag rate is 0.405.

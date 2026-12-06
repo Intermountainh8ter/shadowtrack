@@ -1,0 +1,144 @@
+{
+  "params": {
+    "boot_iters": 200,
+    "floor": 0.9,
+    "replicates": 200
+  },
+  "provenance": {
+    "command": "cargo run --locked -q --release -- verdict-power --replicates 200 --boot-iters 200 --floor 0.9 --seed 7 --out results/2155-verdict-power.json",
+    "data_sources": [
+      {
+        "license": "MIT",
+        "url": "synthetic: seeded in-process generator, no external data"
+      }
+    ],
+    "hardware": "linux-x86_64 cpu, no gpu",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-06T15:52:24Z",
+    "wall_s": 27.485676658
+  },
+  "verdict_rate_by_cell": {
+    "n1000_s0.86_d0.00": {
+      "change": 0.0,
+      "confound": 1.0,
+      "n": 1000,
+      "pair_agreement": 0.86,
+      "replicates": 200,
+      "safe": 0.0,
+      "self_agreement": 0.86,
+      "unsafe_unflagged": 0.0
+    },
+    "n1000_s0.86_d0.05": {
+      "change": 0.05,
+      "confound": 1.0,
+      "n": 1000,
+      "pair_agreement": 0.8099999999999999,
+      "replicates": 200,
+      "safe": 0.0,
+      "self_agreement": 0.86,
+      "unsafe_unflagged": 0.0
+    },
+    "n1000_s0.92_d0.00": {
+      "change": 0.0,
+      "confound": 0.0,
+      "n": 1000,
+      "pair_agreement": 0.92,
+      "replicates": 200,
+      "safe": 0.595,
+      "self_agreement": 0.92,
+      "unsafe_unflagged": 0.405
+    },
+    "n1000_s0.92_d0.05": {
+      "change": 0.05,
+      "confound": 0.0,
+      "n": 1000,
+      "pair_agreement": 0.87,
+      "replicates": 200,
+      "safe": 0.0,
+      "self_agreement": 0.92,
+      "unsafe_unflagged": 1.0
+    },
+    "n1000_s0.98_d0.00": {
+      "change": 0.0,
+      "confound": 0.0,
+      "n": 1000,
+      "pair_agreement": 0.98,
+      "replicates": 200,
+      "safe": 1.0,
+      "self_agreement": 0.98,
+      "unsafe_unflagged": 0.0
+    },
+    "n1000_s0.98_d0.05": {
+      "change": 0.05,
+      "confound": 0.0,
+      "n": 1000,
+      "pair_agreement": 0.9299999999999999,
+      "replicates": 200,
+      "safe": 0.945,
+      "self_agreement": 0.98,
+      "unsafe_unflagged": 0.055
+    },
+    "n200_s0.86_d0.00": {
+      "change": 0.0,
+      "confound": 0.555,
+      "n": 200,
+      "pair_agreement": 0.86,
+      "replicates": 200,
+      "safe": 0.0,
+      "self_agreement": 0.86,
+      "unsafe_unflagged": 0.445
+    },
+    "n200_s0.86_d0.05": {
+      "change": 0.05,
+      "confound": 0.555,
+      "n": 200,
+      "pair_agreement": 0.8099999999999999,
+      "replicates": 200,
+      "safe": 0.0,
+      "self_agreement": 0.86,
+      "unsafe_unflagged": 0.445
+    },
+    "n200_s0.92_d0.00": {
+      "change": 0.0,
+      "confound": 0.0,
+      "n": 200,
+      "pair_agreement": 0.92,
+      "replicates": 200,
+      "safe": 0.21,
+      "self_agreement": 0.92,
+      "unsafe_unflagged": 0.79
+    },
+    "n200_s0.92_d0.05": {
+      "change": 0.05,
+      "confound": 0.0,
+      "n": 200,
+      "pair_agreement": 0.87,
+      "replicates": 200,
+      "safe": 0.0,
+      "self_agreement": 0.92,
+      "unsafe_unflagged": 1.0
+    },
+    "n200_s0.98_d0.00": {
+      "change": 0.0,
+      "confound": 0.0,
+      "n": 200,
+      "pair_agreement": 0.98,
+      "replicates": 200,
+      "safe": 1.0,
+      "self_agreement": 0.98,
+      "unsafe_unflagged": 0.0
+    },
+    "n200_s0.98_d0.05": {
+      "change": 0.05,
+      "confound": 0.0,
+      "n": 200,
+      "pair_agreement": 0.9299999999999999,
+      "replicates": 200,
+      "safe": 0.42,
+      "self_agreement": 0.98,
+      "unsafe_unflagged": 0.58
+    }
+  }
+}

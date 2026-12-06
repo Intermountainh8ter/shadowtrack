@@ -87,3 +87,13 @@ Metric: `/noise_share/share` in `results/2061-noise-share.json`.
 Expected: noise share at diff 0.02, flip 0.05 between 0.83 and 0.88 (200 replicates, seed 7). A sweep over true difference is reported alongside.
 
 Falsifier: mean noise share outside [0.83, 0.88] at items 5000, flip 0.05, diff 0.02, seed 7, or a sweep crossing 0.5 at a true difference far from 0.09.
+
+## 2026-12-06T15:52:13Z verdict-power proposal:764946998691655f8c11cceb95bb0768379311a1a2add90ab6584645cb951d5d
+
+Hypothesis: with 1000 prompts per audit, per-endpoint self-agreement 0.86, zero true behaviour change (pair agreement equals self-agreement), 200 seeded replicates and 200 bootstrap iterations, the pre-registered confound flag (self-agreement CI upper bound below the 0.9 floor) fires in at least 0.80 of replicates and the safe verdict in at most 0.02, so an unchanged endpoint is blocked by noise alone and the verdict is only interpretable via the baseline.
+
+Metric: `/verdict_rate_by_cell/n1000_s0.86_d0.00/confound` in `results/2155-verdict-power.json`.
+
+Expected: confound-flag rate at least 0.80 at n=1000, self-agreement 0.86, change 0.00; safe rate at most 0.02. Other cells (n 200 and 1000, self-agreement 0.86, 0.92, 0.98, change 0.00 and 0.05) are reported alongside.
+
+Falsifier: confound-flag rate below 0.80 or safe rate above 0.02 in the n=1000, self-agreement 0.86, change 0.00 cell at seed 7.

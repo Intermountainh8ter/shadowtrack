@@ -177,6 +177,19 @@ enum Cmd {
         #[arg(long)]
         out: std::path::PathBuf,
     },
+    /// Model-free power of the safe verdict and the confound flag over fixture size, self-agreement and change.
+    VerdictPower {
+        #[arg(long, default_value_t = 200)]
+        replicates: usize,
+        #[arg(long, default_value_t = 200)]
+        boot_iters: usize,
+        #[arg(long, default_value_t = 0.9)]
+        floor: f64,
+        #[arg(long, default_value_t = 7)]
+        seed: u64,
+        #[arg(long)]
+        out: std::path::PathBuf,
+    },
     /// Model-free pair-minus-self gap under per-run flip noise.
     PairSelfGap {
         #[arg(long, default_value_t = 5000)]
@@ -565,6 +578,55 @@ fn main() -> anyhow::Result<()> {
             });
             std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
             println!("{}", serde_json::to_string_pretty(&doc["confound"])?);
+        }
+        Cmd::VerdictPower { replicates, boot_iters, floor, seed, out } => {
+            let t0 = std::time::Instant::now();
+            let secs = std::time::SystemTime::now()
+                .duration_since(std::time::UNIX_EPOCH)?
+                .as_secs() as i64;
+            let (days, rem) = (secs.div_euclid(86400), secs.rem_euclid(86400));
+            let z = days + 719468;
+            let era = z.div_euclid(146097);
+            let doe = z - era * 146097;
+            let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+            let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+            let mp = (5 * doy + 2) / 153;
+            let d = doy - (153 * mp + 2) / 5 + 1;
+            let m = if mp < 10 { mp + 3 } else { mp - 9 };
+            let y = yoe + era * 400 + if m <= 2 { 1 } else { 0 };
+            let started_at = format!(
+                "{y:04}-{m:02}-{d:02}T{:02}:{:02}:{:02}Z",
+                rem / 3600,
+                rem % 3600 / 60,
+                rem % 60
+            );
+            let mut cells = serde_json::Map::new();
+            for n in [200usize, 1000] {
+                for s in [0.86f64, 0.92, 0.98] {
+                    for dd in [0.0f64, 0.05] {
+                        let c = shadowtrack::verdict_power::cell(n, s, dd, replicates, boot_iters, floor, seed);
+                        cells.insert(shadowtrack::verdict_power::cell_key(n, s, dd), serde_json::to_value(&c)?);
+                    }
+                }
+            }
+            let command = format!(
+                "cargo run --locked -q --release -- verdict-power --replicates {replicates} --boot-iters {boot_iters} --floor {floor} --seed {seed} --out {}",
+                out.display()
+            );
+            let doc = serde_json::json!({
+                "verdict_rate_by_cell": cells,
+                "params": {"replicates": replicates, "boot_iters": boot_iters, "floor": floor},
+                "provenance": {
+                    "started_at": started_at,
+                    "seeds": [seed],
+                    "command": command,
+                    "hardware": format!("{}-{} cpu, no gpu", std::env::consts::OS, std::env::consts::ARCH),
+                    "wall_s": t0.elapsed().as_secs_f64(),
+                    "data_sources": [{"url": "synthetic: seeded in-process generator, no external data", "license": "MIT"}],
+                },
+            });
+            std::fs::write(&out, serde_json::to_string_pretty(&doc)?)?;
+            println!("{}", serde_json::to_string_pretty(&doc["verdict_rate_by_cell"])?);
         }
         Cmd::PairSelfGap { items, replicates, flip, diff, seed, out } => {
             let t0 = std::time::Instant::now();
